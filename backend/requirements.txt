@@ -1,0 +1,50 @@
+# FastAPI & Server
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+sse-starlette>=2.0.0
+python-multipart>=0.0.12
+
+# LangChain & LangGraph
+langchain>=0.3.0
+langchain-openai>=0.2.0
+langchain-core>=0.3.0
+pymilvus==2.5.15
+langchain-milvus==0.1.10
+langchain-huggingface>=0.1.0
+langgraph>=0.2.0
+langgraph-checkpoint-postgres>=2.0.0
+
+# Vector DB & Embeddings
+# 使用 CPU 版本 torch
+--index-url https://download.pytorch.org/whl/cpu
+--extra-index-url https://pypi.tuna.tsinghua.edu.cn/simple
+
+torch==2.5.1
+torchvision==0.20.1
+torchaudio==2.5.1
+
+# 固定 transformers 与 sentence-transformers 版本
+# PDF Parsing
+docling>=2.25.0,<3.0.0
+pymupdf>=1.24.0
+
+# Transformers
+transformers>=4.49.0,<5.0.0
+sentence-transformers>=3.3.1,<4.0.0
+
+# PDF Parsing
+docling>=2.0.0
+pymupdf>=1.24.0
+
+# Database
+psycopg[binary,pool]>=3.2.0
+
+# Utils
+python-dotenv>=1.0.0
+pydantic>=2.9.0
+
+# Evaluation (optional)
+ragas>=0.2.0
+datasets>=3.0.0
+
+aiofiles>=24.1.0

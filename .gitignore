@@ -1,0 +1,178 @@
+# Deleted:$null
+
+# ============================================
+# Python
+# ============================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# ============================================
+# Environment Variables & Secrets
+# ============================================
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# ============================================
+# Database & Storage
+# ============================================
+*.db
+*.sqlite
+*.sqlite3
+backend/db/
+backend/log/
+
+# ============================================
+# Uploaded Files
+# ============================================
+backend/uploads/
+frontend/public/uploads/
+
+# ============================================
+# Local Models (DO NOT COMMIT)
+# ============================================
+models/
+*.bin
+*.safetensors
+*.pth
+*.pt
+*.onnx
+*.h5
+*.pb
+model_cache/
+.huggingface/
+.cache/
+torch_hub/
+
+# ============================================
+# Docker
+# ============================================
+docker-compose.override.yml
+*.log
+
+# ============================================
+# Node Modules (Frontend)
+# ============================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# ============================================
+# Build Output (Frontend)
+# ============================================
+frontend/dist/
+frontend/build/
+.vite/
+
+# ============================================
+# Testing & Coverage
+# ============================================
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+.hypothesis/
+
+# ============================================
+# Jupyter Notebook
+# ============================================
+.ipynb_checkpoints
+
+# ============================================
+# OS Generated Files
+# ============================================
+Thumbs.db
+ehthumbs.db
+Icon?
+TemporaryItems
+.Trashes
+
+# ============================================
+# Documentation Build
+# ============================================
+docs/_build/
+site/
+
+# ============================================
+# Temporary Files
+# ============================================
+*.tmp
+*.temp
+*.bak
+*.backup
+*.orig
+*.rej
+
+# ============================================
+# Logs
+# ============================================
+*.log
+logs/
+
+# ============================================
+# Data Files (Large Files)
+# ============================================
+data/*.pdf
+data/*.zip
+data/*.tar.gz
+backend/data/figures/
+
+# ============================================
+# Evaluation Results
+# ============================================
+eval/results/
+eval/outputs/
+*.csv
+*.jsonl
+!package.json
+
+# ============================================
+# Misc
+# ============================================
+*.pid
+*.seed
+.gradle/
+target/

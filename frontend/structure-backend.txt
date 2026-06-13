@@ -1,0 +1,71 @@
+backend/
+├── .env
+├── .env.example
+├── config.py
+├── Dockerfile
+├── requirements.txt
+├── agent/
+│   ├── checkpointer.py
+│   ├── graph.py
+│   ├── nodes.py
+│   ├── prompts.py
+│   ├── states.py
+│   ├── tools.py
+│   ├── tool_system/
+│   │   ├── answer.py
+│   │   ├── calculator_tools.py
+│   │   ├── executor.py
+│   │   ├── registry.py
+│   │   ├── router.py
+│   │   ├── runtime_tools.py
+│   │   ├── schemas.py
+│   │   ├── __init__.py
+├── app/
+│   ├── dependencies.py
+│   ├── main.py
+│   ├── store.py
+│   ├── __init__.py
+│   ├── routers/
+│   │   ├── chat.py
+│   │   ├── files.py
+│   │   ├── manage.py
+│   │   ├── sessions.py
+│   │   ├── __init__.py
+├── data/
+│   ├── .gitkeep
+│   ├── figures/
+│   │   ├── 面试题目总结 （RAG专用）/
+│   │   │   ├── page1_order6.png
+│   │   ├── 面试题目总结(RAG专用）/
+│   │   │   ├── page1_order6.png
+│   │   │   ├── page3_order24.png
+├── db/
+│   ├── .gitkeep
+├── eval/
+│   ├── eval_generation.py
+│   ├── eval_retrieval.py
+│   ├── mmdocir_adapter.py
+│   ├── benchmark/
+│   │   ├── .gitkeep
+├── log/
+│   ├── .gitkeep
+├── rag/
+│   ├── cache.py
+│   ├── citation.py
+│   ├── factory.py
+│   ├── incremental.py
+│   ├── integration.py
+│   ├── models.py
+│   ├── node_generator.py
+│   ├── retrieval.py
+├── test/
+│   ├── test_agent.py
+│   ├── test_pdf_parser.py
+│   ├── test_retrieval.py
+│   ├── test_vlm.py
+│   ├── test_vlm_integration.py
+├── uploads/
+│   ├── .gitkeep
+│   ├── 02a5b89c-c93c-4f01-a059-4943de77a006.pdf
+│   ├── 3c1125d8-51fc-4e26-94b0-176221d357ae.pdf
+│   ├── a78bb95c-212c-41e9-a1ab-41b28c366ba6.pdf

@@ -1,0 +1,31 @@
+frontend/
+├── .gitignore
+├── Dockerfile
+├── eslint.config.js
+├── index.html
+├── nginx.conf
+├── package-lock.json
+├── package.json
+├── postcss.config.js
+├── README.md
+├── tailwind.config.js
+├── vite.config.js
+├── public/
+│   ├── vite.svg
+├── src/
+│   ├── api.js
+│   ├── App.jsx
+│   ├── index.css
+│   ├── main.jsx
+│   ├── components/
+│   │   ├── ChatInput.jsx
+│   │   ├── ChatMessages.jsx
+│   │   ├── FileUpload.jsx
+│   │   ├── InlineFileUpload.jsx
+│   │   ├── SettingsPanel.jsx
+│   │   ├── Sidebar.jsx
+│   │   ├── UploadStatusPanel.jsx
+│   ├── hooks/
+│   │   ├── useAutoScroll.js
+│   ├── theme/
+│   │   ├── theme.js
