@@ -1,0 +1,276 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 960" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="qBox" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6d28d9"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="bm25" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0e7490"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="dense" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0369a1"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <linearGradient id="rrf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="rerank" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#ef4444"/>
+    </linearGradient>
+    <linearGradient id="parent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="result" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="classify" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#db2777"/>
+      <stop offset="100%" stop-color="#f472b6"/>
+    </linearGradient>
+    <linearGradient id="hyde" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9333ea"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+    <linearGradient id="filter" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#fb923c"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.3"/>
+    </filter>
+    <filter id="glow" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#a78bfa"/>
+    </marker>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="arrowYellow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ef4444"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1360" height="960" fill="url(#bg)" rx="12"/>
+  <rect x="1" y="1" width="1358" height="958" fill="none" stroke="#334155" stroke-width="1" rx="12"/>
+
+  <!-- Title -->
+  <text x="680" y="38" text-anchor="middle" fill="#f8fafc" font-size="22" font-weight="700" letter-spacing="1">RAG Hybrid Retrieval Pipeline</text>
+  <text x="680" y="58" text-anchor="middle" fill="#94a3b8" font-size="12">Query Classification → BM25 + Dense → RRF Fusion → CrossEncoder Rerank → Parent Expansion → Top-K → Section Filter</text>
+
+  <!-- ==================== STAGE 1: QUERY INPUT & PREPROCESSING ==================== -->
+  <rect x="30" y="78" width="1300" height="175" rx="10" fill="#1e1b4b" stroke="#8b5cf6" stroke-width="1.5" opacity="0.6"/>
+  <text x="680" y="100" text-anchor="middle" fill="#a78bfa" font-size="14" font-weight="600">Stage 1: Query Input &amp; Preprocessing</text>
+
+  <!-- Query Input -->
+  <rect x="60" y="118" width="220" height="52" rx="10" fill="url(#qBox)" filter="url(#shadow)"/>
+  <text x="170" y="140" text-anchor="middle" fill="#e0e7ff" font-size="14" font-weight="700">🔍 User Query</text>
+  <text x="170" y="158" text-anchor="middle" fill="#c4b5fd" font-size="10">Natural Language Question</text>
+
+  <line x1="280" y1="144" x2="320" y2="144" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Cache Check -->
+  <rect x="320" y="118" width="200" height="52" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="420" y="140" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="600">⏱ Cache Lookup</text>
+  <text x="420" y="158" text-anchor="middle" fill="#94a3b8" font-size="10">RetrievalCache (LRU + MD5)</text>
+
+  <!-- Cache Hit path -->
+  <path d="M 420 170 Q 420 195 680 195 Q 940 195 940 220" fill="none" stroke="#10b981" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+  <text x="680" y="190" fill="#10b981" font-size="10" font-weight="600">Cache HIT → skip retrieval</text>
+
+  <!-- Cache Miss path -->
+  <line x1="520" y1="144" x2="560" y2="144" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Query Classification -->
+  <rect x="560" y="118" width="240" height="52" rx="10" fill="#1e293b" stroke="url(#classify)" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="680" y="140" text-anchor="middle" fill="#f472b6" font-size="12" font-weight="600">🏷 Query Classification</text>
+  <text x="680" y="158" text-anchor="middle" fill="#94a3b8" font-size="10">LLM Structured Output: experiment / method / background / general</text>
+
+  <line x1="800" y1="144" x2="840" y2="144" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- HyDE -->
+  <rect x="840" y="118" width="240" height="52" rx="8" fill="#1e293b" stroke="#c084fc" stroke-width="1.5" stroke-dasharray="5,3" filter="url(#shadow)"/>
+  <text x="960" y="140" text-anchor="middle" fill="#c084fc" font-size="12" font-weight="600">📝 HyDE Expansion</text>
+  <text x="960" y="158" text-anchor="middle" fill="#94a3b8" font-size="10">LLM Hypothetical Doc → Embed</text>
+
+  <!-- Query Type Legend -->
+  <rect x="60" y="195" width="1140" height="48" rx="6" fill="#1e293b" opacity="0.5"/>
+  <circle cx="90" cy="219" r="5" fill="#22d3ee"/>
+  <text x="102" y="223" fill="#94a3b8" font-size="10">experimental_result → section filter: experiment</text>
+  <circle cx="380" cy="219" r="5" fill="#22d3ee"/>
+  <text x="392" y="223" fill="#94a3b8" font-size="10">method → section filter: method</text>
+  <circle cx="620" cy="219" r="5" fill="#22d3ee"/>
+  <text x="632" y="223" fill="#94a3b8" font-size="10">background → section filter: background</text>
+  <circle cx="870" cy="219" r="5" fill="#22d3ee"/>
+  <text x="882" y="223" fill="#94a3b8" font-size="10">general → no section filter (all sections)</text>
+
+  <!-- ==================== STAGE 2: RECALL PHASE ==================== -->
+  <text x="250" y="290" text-anchor="middle" fill="#94a3b8" font-size="12" letter-spacing="3">STAGE 2: RECALL PHASE</text>
+  <line x1="60" y1="296" x2="250" y2="296" stroke="#475569" stroke-width="1.5"/>
+  <line x1="250" y1="296" x2="440" y2="296" stroke="#475569" stroke-width="1.5"/>
+  <line x1="900" y1="296" x2="1280" y2="296" stroke="#475569" stroke-width="1.5"/>
+  <line x1="1280" y1="296" x2="1300" y2="296" stroke="#475569" stroke-width="1.5"/>
+
+  <text x="1295" y="296" text-anchor="end" fill="#fbbf24" font-size="10">TOP-40</text>
+
+  <line x1="960" y1="170" x2="960" y2="310" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Embedding Model Detail Box -->
+  <rect x="1050" y="240" width="280" height="55" rx="8" fill="#0c1929" stroke="#0ea5e9" stroke-width="1" opacity="0.8"/>
+  <text x="1190" y="259" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="600">🧠 Embedding Model</text>
+  <text x="1190" y="277" text-anchor="middle" fill="#94a3b8" font-size="10">BAAI/bge-small-en-v1.5 (768-dim)</text>
+  <text x="1190" y="290" text-anchor="middle" fill="#94a3b8" font-size="9">Singleton EmbeddingService</text>
+  <line x1="1080" y1="270" x2="1050" y2="310" stroke="#64748b" stroke-width="1" stroke-dasharray="4,2"/>
+
+  <!-- BM25 Branch -->
+  <rect x="60" y="315" width="380" height="105" rx="10" fill="#0c1929" stroke="#06b6d4" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="250" y="340" text-anchor="middle" fill="#22d3ee" font-size="14" font-weight="700">📄 BM25 Sparse Retrieval</text>
+  <rect x="80" y="352" width="340" height="55" rx="6" fill="#1e293b" stroke="#475569" stroke-width="0.5"/>
+  <text x="250" y="370" text-anchor="middle" fill="#94a3b8" font-size="10">Keyword / Lexical matching via Milvus BM25BuiltInFunction</text>
+  <text x="250" y="386" text-anchor="middle" fill="#94a3b8" font-size="10">Sparse inverted index — term frequency + IDF scoring</text>
+  <text x="250" y="402" text-anchor="middle" fill="#94a3b8" font-size="10">Index: papers_children.SPARSE_INVERTED_INDEX</text>
+
+  <!-- Dense Branch -->
+  <rect x="920" y="315" width="380" height="105" rx="10" fill="#0c1929" stroke="#0ea5e9" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="1110" y="340" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="700">🧩 Dense Vector Retrieval</text>
+  <rect x="940" y="352" width="340" height="55" rx="6" fill="#1e293b" stroke="#475569" stroke-width="0.5"/>
+  <text x="1110" y="370" text-anchor="middle" fill="#94a3b8" font-size="10">Semantic similarity via cosine distance</text>
+  <text x="1110" y="386" text-anchor="middle" fill="#94a3b8" font-size="10">Query embedding → ANN search (IVF_FLAT index)</text>
+  <text x="1110" y="402" text-anchor="middle" fill="#94a3b8" font-size="10">Index: papers_children.IVF_FLAT (128 centroids)</text>
+
+  <!-- Metrics -->
+  <text x="250" y="432" fill="#06b6d4" font-size="10" font-weight="600">Top-40 by BM25 score</text>
+  <text x="1110" y="432" fill="#0ea5e9" font-size="10" font-weight="600">Top-40 by cosine similarity</text>
+
+  <!-- Arrows to RRF -->
+  <line x1="440" y1="367" x2="475" y2="367" stroke="#06b6d4" stroke-width="2.5" marker-end="url(#arrowCyan)"/>
+  <line x1="920" y1="367" x2="885" y2="367" stroke="#0ea5e9" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- RRF Fusion -->
+  <rect x="475" y="320" width="410" height="95" rx="12" fill="#1c1917" stroke="#f59e0b" stroke-width="2" filter="url(#shadow)"/>
+  <text x="680" y="345" text-anchor="middle" fill="#fbbf24" font-size="16" font-weight="700">⚡ RRF Fusion</text>
+  <text x="680" y="366" text-anchor="middle" fill="#94a3b8" font-size="11">Reciprocal Rank Fusion</text>
+  <text x="680" y="383" text-anchor="middle" fill="#e2e8f0" font-size="12" font-family="monospace">score(d) = Σ 1 / (k + rankᵢ(d))</text>
+  <text x="680" y="403" text-anchor="middle" fill="#fbbf24" font-size="11">k = 60 (default) · BM25 + Dense scores merged &amp; re-ranked</text>
+
+  <text x="680" y="432" fill="#fbbf24" font-size="10" font-weight="600">Top-40 merged candidates</text>
+
+  <!-- ==================== STAGE 3: PRECISION PHASE ==================== -->
+  <text x="250" y="480" text-anchor="middle" fill="#94a3b8" font-size="12" letter-spacing="3">STAGE 3: PRECISION PHASE</text>
+  <line x1="60" y1="486" x2="250" y2="486" stroke="#475569" stroke-width="1.5"/>
+  <line x1="250" y1="486" x2="440" y2="486" stroke="#475569" stroke-width="1.5"/>
+
+  <line x1="680" y1="435" x2="680" y2="498" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- CrossEncoder Reranker -->
+  <rect x="340" y="498" width="680" height="80" rx="12" fill="#1c1917" stroke="#ef4444" stroke-width="2" filter="url(#shadow)"/>
+  <text x="680" y="522" text-anchor="middle" fill="#f87171" font-size="15" font-weight="700">🎯 CrossEncoder Re-ranker</text>
+  <text x="680" y="542" text-anchor="middle" fill="#94a3b8" font-size="11">Model: BAAI/bge-reranker-v2-m3 · Pairs each (query, doc) → self-attention → relevance score</text>
+  <rect x="370" y="553" width="620" height="20" rx="4" fill="#1e293b" stroke="#475569" stroke-width="0.5"/>
+  <text x="680" y="567" text-anchor="middle" fill="#f87171" font-size="11">Input: Top-40 candidates → CrossEncoder score each → Select Top-20</text>
+
+  <!-- Reranker Detail Box -->
+  <rect x="1050" y="498" width="280" height="80" rx="8" fill="#0c1929" stroke="#ef4444" stroke-width="1" opacity="0.8"/>
+  <text x="1190" y="520" text-anchor="middle" fill="#f87171" font-size="11" font-weight="600">⚙ Reranker Detail</text>
+  <text x="1190" y="540" text-anchor="middle" fill="#94a3b8" font-size="10">Sentence-Transformers</text>
+  <text x="1190" y="556" text-anchor="middle" fill="#94a3b8" font-size="10">CrossEncoder singleton</text>
+  <text x="1190" y="570" text-anchor="middle" fill="#94a3b8" font-size="10">fetch_k × 2 candidates</text>
+
+  <!-- ==================== STAGE 4: EXPANSION & POST-PROCESSING ==================== -->
+  <text x="250" y="625" text-anchor="middle" fill="#94a3b8" font-size="12" letter-spacing="3">STAGE 4: EXPANSION &amp; POST-PROCESSING</text>
+  <line x1="60" y1="631" x2="250" y2="631" stroke="#475569" stroke-width="1.5"/>
+  <line x1="250" y1="631" x2="440" y2="631" stroke="#475569" stroke-width="1.5"/>
+
+  <line x1="680" y1="578" x2="680" y2="643" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Parent Expansion -->
+  <rect x="60" y="643" width="300" height="75" rx="10" fill="#0c1929" stroke="#10b981" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="210" y="668" text-anchor="middle" fill="#34d399" font-size="13" font-weight="700">📎 Parent Chunk Expansion</text>
+  <rect x="80" y="680" width="260" height="28" rx="4" fill="#1e293b" stroke="#475569" stroke-width="0.5"/>
+  <text x="210" y="698" text-anchor="middle" fill="#94a3b8" font-size="10">child → chunk_parent_id → parent (500–1000 tokens)</text>
+
+  <line x1="360" y1="680" x2="410" y2="680" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Dedup -->
+  <rect x="410" y="658" width="140" height="45" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="480" y="677" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="600">🔁 Dedup</text>
+  <text x="480" y="695" text-anchor="middle" fill="#94a3b8" font-size="10">by chunk_id</text>
+
+  <line x1="550" y1="680" x2="600" y2="680" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Top-K -->
+  <rect x="600" y="643" width="140" height="75" rx="10" fill="url(#result)" filter="url(#shadow)"/>
+  <text x="670" y="668" text-anchor="middle" fill="#e0e7ff" font-size="14" font-weight="700">🏆 Top-K</text>
+  <text x="670" y="688" text-anchor="middle" fill="#c4b5fd" font-size="11">Default: 5 docs</text>
+  <text x="670" y="704" text-anchor="middle" fill="#c4b5fd" font-size="10">Configurable: 3–20</text>
+
+  <line x1="740" y1="680" x2="790" y2="680" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Section Filter -->
+  <rect x="790" y="643" width="280" height="75" rx="10" fill="#1e293b" stroke="#fb923c" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="930" y="668" text-anchor="middle" fill="#fb923c" font-size="13" font-weight="600">🔬 Section Type Filter</text>
+  <rect x="810" y="680" width="240" height="28" rx="4" fill="#1e293b" stroke="#475569" stroke-width="0.5"/>
+  <text x="930" y="698" text-anchor="middle" fill="#94a3b8" font-size="10">query_type → section_type: experiment / method / background</text>
+
+  <!-- ==================== STAGE 5: FINAL OUTPUT ==================== -->
+  <text x="250" y="760" text-anchor="middle" fill="#94a3b8" font-size="12" letter-spacing="3">STAGE 5: OUTPUT</text>
+  <line x1="60" y1="766" x2="250" y2="766" stroke="#475569" stroke-width="1.5"/>
+  <line x1="250" y1="766" x2="440" y2="766" stroke="#475569" stroke-width="1.5"/>
+
+  <line x1="930" y1="718" x2="930" y2="778" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Retrieved Documents -->
+  <rect x="340" y="778" width="680" height="65" rx="12" fill="#1e1b4b" stroke="#8b5cf6" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="680" y="802" text-anchor="middle" fill="#a78bfa" font-size="15" font-weight="700">📋 Retrieved Documents → Agent</text>
+  <text x="680" y="822" text-anchor="middle" fill="#94a3b8" font-size="11">Each doc: { text, paper_id, section_path, page_num, node_type, chunk_id }</text>
+  <text x="680" y="838" text-anchor="middle" fill="#94a3b8" font-size="10">→ Passed to Sub-Agent generate node for LLM context grounding</text>
+
+  <!-- Citation Engine Flow -->
+  <rect x="1050" y="778" width="280" height="65" rx="8" fill="#0c1929" stroke="#22d3ee" stroke-width="1" opacity="0.8"/>
+  <text x="1190" y="798" text-anchor="middle" fill="#22d3ee" font-size="11" font-weight="600">📚 Citation Extraction</text>
+  <text x="1190" y="816" text-anchor="middle" fill="#94a3b8" font-size="10">CitationExtractor</text>
+  <text x="1190" y="832" text-anchor="middle" fill="#94a3b8" font-size="10">[Paper | Section | Page] → Agent</text>
+
+  <line x1="1020" y1="810" x2="1050" y2="810" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ==================== DATA STORE & CHUNK STRATEGY SIDEBAR ==================== -->
+  <rect x="30" y="860" width="600" height="80" rx="8" fill="#1e293b" opacity="0.5"/>
+  <circle cx="60" cy="885" r="5" fill="#06b6d4"/>
+  <text x="72" y="889" fill="#94a3b8" font-size="10">BM25 Sparse</text>
+  <circle cx="180" cy="885" r="5" fill="#0ea5e9"/>
+  <text x="192" y="889" fill="#94a3b8" font-size="10">Dense Vector</text>
+  <circle cx="300" cy="885" r="5" fill="#f59e0b"/>
+  <text x="312" y="889" fill="#94a3b8" font-size="10">RRF Fusion</text>
+  <circle cx="410" cy="885" r="5" fill="#ef4444"/>
+  <text x="422" y="889" fill="#94a3b8" font-size="10">CrossEncoder</text>
+  <circle cx="530" cy="885" r="5" fill="#10b981"/>
+  <text x="542" y="889" fill="#94a3b8" font-size="10">Parent Expansion</text>
+
+  <rect x="660" y="860" width="670" height="80" rx="8" fill="#1e293b" opacity="0.5"/>
+  <text x="680" y="882" fill="#94a3b8" font-size="10">📦 Chunking Strategy</text>
+  <text x="680" y="898" fill="#94a3b8" font-size="10">Parent chunks (500-1000 tokens) + Child chunks (100-200 tokens, 50-char overlap)</text>
+  <text x="680" y="914" fill="#94a3b8" font-size="10">No-split: table / figure / heading / caption / formula → direct child chunk</text>
+  <text x="680" y="930" fill="#94a3b8" font-size="10">Collections: papers_children + papers_parents · Incremental update support</text>
+
+  <!-- Arrow from Top-K to output area -->
+  <line x1="670" y1="718" x2="670" y2="745" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="600" y="740" fill="#64748b" font-size="10">→</text>
+</svg>

@@ -2,12 +2,10 @@
 ---
 
 <p align="center">
-  <img src="doc/logo.png" alt="logo" width="720">
+  <img src="doc/ragmind-banner.svg" alt="RAGMind Banner" width="100%">
 </p>
 
 <div align="center">
-
-# ScholarRAG
 
 **Multi-Agent RAG System for Academic Paper Q&A**
 
@@ -19,17 +17,15 @@ Upload academic papers, ask questions in natural language, get grounded answers 
 ![Milvus](https://img.shields.io/badge/Milvus-2.x-00bfa5)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-[Quick Start](#-quick-start) | [Features](#️-features) | [Architecture](#️-architecture) | [API Reference](#%EF%B8%8F-api-reference)
+[Quick Start](#-quick-start) | [Features](#️-features) | [Architecture](#️-architecture) | [Retrieval Pipeline](#-retrieval-pipeline) | [API Reference](#%EF%B8%8F-api-reference)
 </div>
 
 > [!NOTE]
 > Still undergoing continuous optimization and updates...
 
-## What is ScholarRAG?
+## What is RAGMind?
 
-https://github.com/user-attachments/assets/5f9d36e9-9027-4fcd-b0f4-b0dee7d123a3
-
-ScholarRAG is an end-to-end academic paper Q&A system. It parses PDFs with full structural awareness (sections, tables, figures), retrieves relevant passages via hybrid search, and generates cited answers through a multi-agent pipeline -- all accessible through a clean chat interface.
+RAGMind (formerly ScholarRAG) is an end-to-end academic paper Q&A system. It parses PDFs with full structural awareness (sections, tables, figures), retrieves relevant passages via hybrid search, and generates cited answers through a multi-agent pipeline — all accessible through a clean chat interface.
 
 **Key highlights:**
 
@@ -39,20 +35,21 @@ ScholarRAG is an end-to-end academic paper Q&A system. It parses PDFs with full 
 - Smart OCR fallback: fast text extraction by default, OCR only when needed
 - Query classification routing: experimental/method/background queries use targeted retrieval strategies
 - Multimodal figure understanding: lazy VLM invocation for visual queries and insufficient answers
+- Tool system: math calculation, datetime queries, job matching, and extensible scene routing
 - Source-level citations with paper, section, and page references
 - Multi-turn conversation with memory compression
 
-
 ## Who is this for?
 
-This project is **beginner-friendly** and well-suited for anyone looking to learn and practice the full Agentic RAG workflow -- from PDF ingestion, hybrid retrieval, to multi-agent orchestration with LangGraph. The codebase is modular, well-decoupled, and easy to follow, making it an ideal starting point for students and developers exploring RAG system design.
+This project is **beginner-friendly** and well-suited for anyone looking to learn and practice the full Agentic RAG workflow — from PDF ingestion, hybrid retrieval, to multi-agent orchestration with LangGraph. The codebase is modular, well-decoupled, and easy to follow, making it an ideal starting point for students and developers exploring RAG system design.
 
 ---
 
 ## Contents
 - [🗞️ Features](#️-features)
 - [📽️ Architecture](#️-architecture)
-- [📁 Project Structure](#-license)
+- [🔍 Retrieval Pipeline](#-retrieval-pipeline)
+- [📁 Project Structure](#-project-structure)
 - [📖 Quick Start](#-quick-start)
   - [Prerequisites](#prerequisites)
   - [Configuration](#configuration)
@@ -70,6 +67,7 @@ This project is **beginner-friendly** and well-suited for anyone looking to lear
   - [Backend]()
   - [State Persistence]()
   - [Frontend]()
+  - [Tool System]()
   - [Evaluation System]()
   - [DevOps and Deployment]()
 - [⚠️ Security Notice](#️-security-notice)
@@ -81,11 +79,6 @@ This project is **beginner-friendly** and well-suited for anyone looking to lear
 
 ## 🗞️ Features
 
-<!-- TODO: replace with actual screenshot or GIF -->
-<p align="center">
-  <img src="doc/demo.gif" alt="Demo" width="800">
-</p>
-
 | Category | Details |
 |---|---|
 | **Retrieval** | BM25 + dense embedding fusion (RRF), cross-encoder reranking, parent-child chunk expansion |
@@ -95,6 +88,7 @@ This project is **beginner-friendly** and well-suited for anyone looking to lear
 | **Query Routing** | LLM classifies queries (experimental/method/background/general) and filters retrieval accordingly |
 | **VLM Integration** | Lazy figure analysis: invoked for visual queries or when text answer is insufficient; descriptions cached |
 | **Agent** | LangGraph multi-agent: query classification -> decomposition -> parallel sub-agents -> synthesis |
+| **Tool System** | Scene-based tool routing (math, datetime, job matching) with structured LLM decision |
 | **Reflection** | Sub-agents self-evaluate sufficiency, retry with refined queries or trigger VLM fallback |
 | **Memory** | Sliding window + LLM summary compression for multi-turn context |
 | **Streaming** | SSE real-time streamed responses |
@@ -106,8 +100,24 @@ This project is **beginner-friendly** and well-suited for anyone looking to lear
 ## 📽️ Architecture
 
 <div align="center">
-  <img src="doc/scholsr_rag.png" alt="Architecture Diagram" width="720">
+  <img src="doc/architecture.svg" alt="System Architecture Diagram" width="100%">
 </div>
+
+---
+
+## 🔍 Retrieval Pipeline
+
+<div align="center">
+  <img src="doc/retrieval-pipeline.svg" alt="Hybrid Retrieval Pipeline" width="100%">
+</div>
+
+The retrieval system implements a multi-stage hybrid search pipeline:
+
+1. **Query Preprocessing**: Cache lookup (LRU + MD5), query classification (experiment/method/background/general), optional HyDE expansion
+2. **Recall Phase**: Parallel BM25 sparse + Dense vector (BGE-small-en-v1.5, 768-dim) search → RRF fusion scoring
+3. **Precision Phase**: CrossEncoder reranking (BAAI/bge-reranker-v2-m3) on top-40 candidates
+4. **Post-Processing**: Parent chunk expansion, deduplication, section type filtering
+5. **Output**: Top-K documents → LLM context grounding + citation extraction
 
 ---
 
@@ -117,53 +127,65 @@ This project is **beginner-friendly** and well-suited for anyone looking to lear
 scholar-rag/
 ├── backend/                          # Python backend (FastAPI + LangGraph + RAG)
 │   ├── app/                          # FastAPI application layer
-│   │   ├── __init__.py               # Module initialization
-│   │   ├── main.py                   # FastAPI entry point: register routes, CORS middleware, mount frontend static files
-│   │   ├── dependencies.py           # Application lifecycle management: singleton initialization (LLM, Retriever, PDFParser, PostgreSQL checkpointer) and getter functions
-│   │   ├── store.py                  # SQLite session and file metadata storage (sessions/files tables, zero-config file database)
+│   │   ├── __init__.py
+│   │   ├── main.py                   # FastAPI entry point: register routes, CORS, mount frontend static files
+│   │   ├── dependencies.py           # App lifecycle: singleton init (LLM, Retriever, PDFParser, Checkpointer)
+│   │   ├── store.py                  # SQLite session and file metadata storage
 │   │   └── routers/                  # API routing modules
-│   │       ├── __init__.py
-│   │       ├── chat.py               # POST /api/chat — SSE streaming conversation (build LangGraph, push answer/citations/status events token by token)
-│   │       ├── sessions.py           # Session management: list, details, history messages (rebuild from PostgreSQL checkpointer), delete
-│   │       ├── files.py              # PDF upload (SHA256 deduplication, Docling parsing, chunking into Milvus), file list, delete (sync cleanup vectors)
-│   │       └── manage.py             # Collection management: clear Milvus collection + uploads/figures; health check (Milvus & LLM connectivity)
+│   │       ├── chat.py               # POST /api/chat — SSE streaming (LangGraph → answer token by token)
+│   │       ├── sessions.py           # Session CRUD: list, details, history, delete
+│   │       ├── files.py              # PDF upload (SHA256 dedup, Docling parsing, Milvus indexing)
+│   │       └── manage.py             # Collection management: clear Milvus + uploads; health check
 │   │
 │   ├── agent/                        # LangGraph multi-agent layer
-│   │   ├── states.py                 # State definitions: AgentState (top-level), SubAgentState (sub-agent), SubAnswer; custom merge functions
-│   │   ├── graph.py                  # Graph assembly: main graph (summarize→classify→analyze→sub_agents→prepare_synthesis) + sub-graph (retrieve→generate→reflect→retry)
-│   │   ├── nodes.py                  # Node implementations: query classification/decomposition, retrieval, generation, reflection (with VLM fallback), conversation summary compression, synthesis (citation remapping)
-│   │   ├── prompts.py                # All prompt templates: QUERY_CLASSIFIER / ANALYZER / SYNTHESIZER / GENERATOR / REFLECTOR / SUMMARIZER
-│   │   ├── tools.py                  # Tool definitions: paper_retrieval (retrieval tool with query_type routing), ContextVar context variables
-│   │   └── checkpointer.py           # Checkpointer factory: create_memory_checkpointer() / create_postgres_checkpointer() (async context manager)
+│   │   ├── states.py                 # State defs: AgentState, SubAgentState, SubAnswer; custom merge functions
+│   │   ├── graph.py                  # Graph assembly: main graph + sub-graph (retrieve→generate→reflect→retry)
+│   │   ├── nodes.py                  # Node impls: classification, retrieval, generation, reflection, synthesis
+│   │   ├── prompts.py                # All prompt templates: CLASSIFIER, ANALYZER, SYNTHESIZER, GENERATOR, etc.
+│   │   ├── tools.py                  # Tool definitions: paper_retrieval tool with query_type routing
+│   │   ├── checkpointer.py           # Checkpointer factory: memory / postgres (async context manager)
+│   │   └── tool_system/              # Tool system module
+│   │       ├── router.py             # Scene Router (LLM + Structured Output → SceneDecision)
+│   │       ├── registry.py           # Tool registry: scene → tool mapping
+│   │       ├── scenes.py             # Scene definitions: runtime, math, job_search
+│   │       ├── executor.py           # Tool Executor: execute_tool() → dict{ok, error, data}
+│   │       ├── schemas.py            # Pydantic schemas for tool input/output
+│   │       ├── calculator_tools.py   # Calculator tool: arithmetic & expression evaluation
+│   │       ├── runtime_tools.py      # Runtime tools: datetime queries
+│   │       ├── company_tools.py      # Company info lookup tools
+│   │       ├── job_tools.py          # Job matching tools: resume-JD scorer
+│   │       ├── resume_tools.py       # Resume parsing & analysis tools
+│   │       ├── answer.py             # Answer Formatter: deterministic / LLM fallback
+│   │       └── tool_cards.py         # Tool card definitions for UI display
 │   │
 │   ├── rag/                          # RAG retrieval and parsing core
-│   │   ├── models.py                 # Data models: PaperNode (node_id, paper_id, node_type, text, page_num, section_path, bbox, image_path, etc.)
-│   │   ├── integration.py            # PDF parsing & RAG integration: TextCleaner (text cleaning), PDFParser (Docling parsing + OCR fallback + figure cropping + caption association), RAGIntegration (nodes→documents, parent/child chunking, Milvus indexing)
-│   │   ├── node_generator.py         # Node content generation factory: 6 type generators (Paragraph / Table / Figure / Formula / Caption / SectionHeader), table linearization to key=value format
-│   │   ├── retrieval.py              # Hybrid retriever: BM25 + Dense vector fusion (RRF), CrossEncoder reranking, parent chunk backtracking expansion, optional HyDE query expansion, Milvus filter expression building
-│   │   ├── factory.py                # Singleton factory: EmbeddingService / RerankerService / MilvusStoreFactory / VisionService (VLM figure analysis); visual query judgment heuristics
-│   │   ├── citation.py               # Citation extraction: CitationExtractor (extract paper/section/page citation metadata from retrieved documents and format)
-│   │   ├── cache.py                  # Retrieval cache: RetrievalCache (LRU cache based on OrderedDict, MD5 key hashing)
-│   │   └── incremental.py            # Incremental updates: IncrementalUpdater (delete/update Milvus parent & child collections by paper_id)
+│   │   ├── models.py                 # Data models: PaperNode (node_id, paper_id, node_type, text, etc.)
+│   │   ├── integration.py            # PDF parsing: Docling + OCR fallback + figure cropping + caption linking
+│   │   ├── node_generator.py         # Node content factory: 6 generators (Paragraph/Table/Figure/etc.)
+│   │   ├── retrieval.py              # Hybrid retriever: BM25+Dense + RRF + CrossEncoder + parent expansion
+│   │   ├── factory.py                # Singleton factory: Embedding / Reranker / MilvusStore / VisionService
+│   │   ├── citation.py               # Citation extraction: paper/section/page metadata from docs
+│   │   ├── cache.py                  # Retrieval cache: LRU (OrderedDict) + MD5 key hashing
+│   │   └── incremental.py            # Incremental updates: delete/update by paper_id
 │   │
 │   ├── eval/                         # Evaluation system
-│   │   ├── eval_retrieval.py         # Retrieval evaluation: Recall@k, Precision@k, MRR, MAP
-│   │   ├── eval_generation.py        # Generation evaluation: RAGAS metrics (Faithfulness / AnswerRelevancy / ContextPrecision / FactualCorrectness), end-to-end agent run and CSV report output
-│   │   └── benchmark/                # Evaluation benchmark datasets (.gitkeep)
+│   │   ├── eval_retrieval.py         # Retrieval eval: Recall@k, Precision@k, MRR, MAP
+│   │   ├── eval_generation.py        # Generation eval: RAGAS (Faithfulness, Relevancy, etc.)
+│   │   ├── mmdocir_adapter.py        # MMDocIR benchmark adapter
+│   │   └── benchmark/                # Evaluation benchmark datasets
 │   │
 │   ├── test/                         # Tests
-│   │   ├── test_agent.py             # End-to-end Agent test: initialize LLM + Retriever + Graph, run multi-turn conversation
-│   │   ├── test_retrieval.py         # Retrieval pipeline test: parse→chunk→index→multi-mode retrieval, structured log output
+│   │   ├── test_agent.py             # End-to-end Agent test: multi-turn conversation
+│   │   ├── test_retrieval.py         # Retrieval pipeline test: parse→chunk→index→multi-mode retrieval
 │   │   ├── test_pdf_parser.py        # PDF parsing test
 │   │   ├── test_vlm.py               # VLM service unit test
 │   │   └── test_vlm_integration.py   # VLM integration test
 │   │
-│   ├── data/                         # Runtime data
-│   │   └── figures/                  # Extracted figure images (stored in paper_id subdirectories, PyMuPDF 2x DPI cropping)
+│   ├── data/figures/                 # Extracted figure images (PyMuPDF 2x DPI cropping)
 │   ├── uploads/                      # Uploaded PDF original files
 │   ├── db/                           # SQLite database files
 │   ├── log/                          # Runtime logs
-│   ├── config.py                     # Environment variable configuration: Milvus / LLM / VLM / Embedding / Reranker / PostgreSQL / Upload and all parameters
+│   ├── config.py                     # Environment variable config: Milvus / LLM / VLM / etc.
 │   ├── requirements.txt              # Python dependencies
 │   ├── Dockerfile                    # Backend container image
 │   └── .env.example                  # Environment variable template
@@ -171,40 +193,43 @@ scholar-rag/
 ├── frontend/                         # React frontend (Vite + TailwindCSS)
 │   ├── src/
 │   │   ├── main.jsx                  # React entry point (StrictMode mount)
-│   │   ├── App.jsx                   # Main layout component: manage sessions / messages / panels state, SSE streaming reception, session switching
-│   │   ├── api.js                    # API client: fetch + ReadableStream manual SSE parsing, AbortController cancellation support; encapsulates all backend interface calls
+│   │   ├── App.jsx                   # Main layout: sessions/messages/panels state, SSE streaming
+│   │   ├── api.js                    # API client: fetch + ReadableStream SSE, AbortController
 │   │   ├── index.css                 # Global styles (TailwindCSS directives)
+│   │   ├── theme/theme.js            # Theme configuration
+│   │   ├── hooks/useAutoScroll.js    # Auto-scroll hook for chat messages
 │   │   └── components/               # UI components
-│   │       ├── Sidebar.jsx           # Sidebar: session list, new conversation, delete session
-│   │       ├── ChatMessages.jsx      # Message display: Markdown rendering (react-markdown), collapsible citation list
-│   │       ├── ChatInput.jsx         # Input box: adaptive height textarea, Enter to send
-│   │       ├── FileUpload.jsx        # File upload: drag-and-drop PDF upload, upload progress feedback
-│   │       └── SettingsPanel.jsx     # Settings panel: uploaded file list, clear database
+│   │       ├── Sidebar.jsx           # Session list, new conversation, delete
+│   │       ├── ChatMessages.jsx      # Markdown rendering, collapsible citations
+│   │       ├── ChatInput.jsx         # Adaptive textarea, Enter to send
+│   │       ├── FileUpload.jsx        # Drag-and-drop PDF upload
+│   │       ├── InlineFileUpload.jsx  # Inline resume/PDF attachment
+│   │       ├── SettingsPanel.jsx     # File list, clear database
+│   │       └── UploadStatusPanel.jsx # Upload progress feedback
 │   │
-│   ├── public/                       # Static assets
-│   │   └── vite.svg
+│   ├── public/vite.svg               # Static assets
 │   ├── index.html                    # HTML entry point
-│   ├── vite.config.js                # Vite configuration (dev server + build)
+│   ├── vite.config.js                # Vite configuration
 │   ├── tailwind.config.js            # TailwindCSS configuration
 │   ├── postcss.config.js             # PostCSS configuration
-│   ├── eslint.config.js              # ESLint 9 configuration (React / Hooks / Refresh plugins)
-│   ├── nginx.conf                    # Nginx reverse proxy configuration (production deployment)
-│   ├── package.json                  # Node.js dependencies and scripts
-│   ├── package-lock.json
-│   ├── Dockerfile                    # Frontend container image (Nginx hosts build artifacts)
+│   ├── eslint.config.js              # ESLint 9 configuration
+│   ├── nginx.conf                    # Nginx reverse proxy config
+│   ├── package.json                  # Node.js dependencies
+│   ├── Dockerfile                    # Frontend container (Nginx)
 │   └── README.md                     # Frontend documentation
 │
+├── models/                           # Local model storage
+│   ├── bge-small-en-v1.5/            # Embedding model (768-dim)
+│   └── bge-reranker-v2-m3/           # CrossEncoder reranker model
+│
 ├── doc/                              # Documentation resources
-│   ├── logo.png                      # Project logo
-│   ├── scholar_rag.png               # Architecture diagram
-│   ├── architecture.png              # Architecture diagram (backup)
-│   └── demo.gif                      # Demo GIF
+│   ├── ragrind-banner.svg            # Project banner
+│   ├── architecture.svg              # System architecture diagram
+│   ├── agent-workflow.svg            # LangGraph agent workflow diagram
+│   └── retrieval-pipeline.svg        # Hybrid retrieval pipeline diagram
 │
-├── resource/                         # Multimedia resources
-│   └── ScholarRAG.mp4                # Video
-│
-├── docker-compose.yml                # 4-service orchestration: backend(8000) + frontend(5173) + milvus(19530) + postgres(5432), with health checks and persistent volumes
-├── Makefile                          # Development shortcuts: install / dev / backend / frontend / build / docker-up / docker-down / lint / test / clean
+├── docker-compose.yml                # 4-service orchestration: backend + frontend + milvus + postgres
+├── Makefile                          # Dev shortcuts: install / dev / build / docker-up / test / etc.
 ├── LICENSE                           # MIT open source license
 └── README.md                         # Project documentation
 ```
@@ -346,7 +371,7 @@ START → summarize → classify → analyze → [sub_agent × N] → prepare_sy
 ```
 
 - `summarize`: Compresses conversation history exceeding the window size (6 turns) into summaries, using `RemoveMessage` to clean up old messages and prevent context overflow.
-- `classify`: Classifies user queries into four types via LLM structured output (`with_structured_output`): `experimental_result`, `method`, `background`, and `general`, used for downstream retrieval routing.
+- `classify`: Classifies user queries into four types via LLM structured output (`with_structured_output`): `experimental_result`, `method`, `background`, and `general`, used for downstream retrieval routing. Also detects `chitchat` and `tool` routes.
 - `analyze`: Decomposes complex questions into multiple sub-queries (`QueryAnalysis`), dispatching them in parallel to multiple sub-agents via the `Send` mechanism.
 - `prepare_synthesis`: Aggregates all sub-agent responses, remaps citation numbers, and constructs the final synthesis prompt.
 
@@ -383,11 +408,6 @@ Milvus is deployed via Docker Compose (`milvusdb/milvus:v2.4.0` standalone mode)
 - Special nodes such as tables, figures, headings, and captions are not further split and are directly used as child chunks.
 - During retrieval, the system first searches the child collection; upon a hit, it traces back to the parent chunk via `chunk_parent_id` to obtain more complete context.
 - The two collections are named `{collection_name}_children` and `{collection_name}_parents` respectively.
-
-**Retrieval Pipeline:**
-```
-Query → [Optional HyDE Expansion] → Hybrid Search (BM25+Dense) → RRF Fusion → Rerank → Parent Expansion → Deduplication → Top-K
-```
 
 It also implements retrieval caching (`RetrievalCache`) and incremental updates (`IncrementalUpdater`).
 
@@ -483,7 +503,17 @@ VLM descriptions are appended to the document context with a `[Figure Analysis]`
 **React 18 (`frontend/src/`):**
 
 - Pure functional components + Hooks architecture (`useState`, `useEffect`, `useRef`, `useCallback`).
-- Component structure: `App` (main layout) → `Sidebar` (session list), `ChatMessages` (message display), `ChatInput` (input box), `FileUpload` (file upload), `SettingsPanel` (settings panel).
+- Component structure:
+  - `App` — main layout, session/message/panel state management, SSE streaming reception
+  - `Sidebar` — session list, new conversation, delete session
+  - `ChatMessages` — Markdown rendering (react-markdown), collapsible citation list
+  - `ChatInput` — adaptive height textarea, Enter to send
+  - `FileUpload` — drag-and-drop PDF upload, progress feedback
+  - `InlineFileUpload` — inline resume/PDF attachment upload
+  - `UploadStatusPanel` — upload progress tracking panel
+  - `SettingsPanel` — uploaded file list, clear database
+- `hooks/useAutoScroll.js` — auto-scroll behavior for new messages
+- `theme/theme.js` — centralized theme configuration
 - `react-markdown` renders Markdown content in AI responses.
 - `lucide-react` provides icons (Upload, Settings, ChevronLeft, etc.).
 
@@ -502,7 +532,30 @@ VLM descriptions are appended to the document context with a `[Figure Analysis]`
 </details>
 
 <details>
-  <summary>9. Evaluation System (click me)</summary>
+  <summary>9. Tool System (click me)</summary>
+
+The Tool System (`backend/agent/tool_system/`) provides extensible scene-based tool routing:
+
+**Architecture:**
+
+- **Scene Router** (`router.py`): Uses LLM structured output to classify user intent into predefined scenes (runtime, math, job_search, company, resume).
+- **Tool Registry** (`registry.py`): Maps scene names to available tools with schemas.
+- **Tool Executor** (`executor.py`): Executes selected tools and returns structured `{ok, error, data}` results.
+- **Answer Formatter** (`answer.py`): Formats tool results into natural language answers via `deterministic_answer()` with LLM fallback.
+
+**Available Scenes:**
+- `runtime` — date/time queries → `current_datetime()` with timezone support
+- `math` — arithmetic and expression evaluation → `calculator()`
+- `job_search` — resume-JD matching → `job_match_scorer()`
+- `company` — company information lookup
+- `resume` — resume parsing and analysis
+
+All tools are Pydantic-validated and return structured data, composable with the main agent graph.
+
+</details>
+
+<details>
+  <summary>10. Evaluation System (click me)</summary>
 
 **RAGAS Generation Quality Evaluation (`backend/eval/eval_generation.py`):**
 
@@ -515,10 +568,14 @@ VLM descriptions are appended to the document context with a `[Figure Analysis]`
 - Metrics: `Recall@k`, `Precision@k`, `MRR` (Mean Reciprocal Rank), `MAP` (Mean Average Precision).
 - Directly evaluates the full retrieval pipeline: hybrid search + rerank + parent expansion.
 
+**MMDocIR Adapter (`backend/eval/mmdocir_adapter.py`):**
+
+- Adapter for the MMDocIR benchmark dataset for standardized evaluation.
+
 </details>
 
 <details>
-  <summary>10. DevOps and Deployment (click me)</summary>
+  <summary>11. DevOps and Deployment (click me)</summary>
 
 **Docker Compose (`docker-compose.yml`):**
 
@@ -532,13 +589,15 @@ VLM descriptions are appended to the document context with a `[Figure Analysis]`
 
 **Environment Configuration:** Loads `.env` files via `python-dotenv`; all configuration items can be overridden through environment variables (`backend/config.py`).
 
+**Model Storage:** Local model files are stored in `models/` directory for offline deployment and faster loading.
+
 </details>
 
 ---
 
 ## ⚠️ Security Notice
 
-ScholarRAG is designed as a **research and learning tool** and is intended to run in **trusted local or internal network environments**. It does not include production-grade security hardening out of the box. Please review the following before deployment:
+RAGMind is designed as a **research and learning tool** and is intended to run in **trusted local or internal network environments**. It does not include production-grade security hardening out of the box. Please review the following before deployment:
 
 ### API & Authentication
 
@@ -550,7 +609,7 @@ ScholarRAG is designed as a **research and learning tool** and is intended to ru
 
 - **API keys and database credentials** (`LLM_API_KEY`, `VLM_API_KEY`, `POSTGRES_URI`) are stored in plaintext `.env` files. Never commit `.env` to version control.
 - **Default credentials** in `.env.example` and `docker-compose.yml` (e.g., `postgres:postgres`) must be changed before any non-local deployment.
-- There is **no secret rotation mechanism** -- rotate keys and passwords manually on a regular basis.
+- There is **no secret rotation mechanism** — rotate keys and passwords manually on a regular basis.
 
 ### Network & Transport
 
@@ -559,7 +618,7 @@ ScholarRAG is designed as a **research and learning tool** and is intended to ru
 - **Milvus and PostgreSQL** are exposed without network-level access controls by default. Use firewall rules or Docker network isolation to limit access.
 
 > [!CAUTION]
-> Do not expose ScholarRAG directly to the public internet without adding authentication, TLS, and proper access controls. It is safe for local development and trusted internal networks as-is.
+> Do not expose RAGMind directly to the public internet without adding authentication, TLS, and proper access controls. It is safe for local development and trusted internal networks as-is.
 
 ---
 

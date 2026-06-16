@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="accent1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6d28d9"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="accent2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="accent3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+    <linearGradient id="titleGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#a78bfa"/>
+      <stop offset="30%" stop-color="#60a5fa"/>
+      <stop offset="70%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+    <linearGradient id="gridLine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#334155" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#334155" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#334155" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="120%">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-opacity="0.4"/>
+    </filter>
+    <pattern id="dots" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="20" cy="20" r="1" fill="#334155" opacity="0.4"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="400" fill="url(#bg)" rx="16"/>
+  <rect width="1200" height="400" fill="url(#dots)" rx="16"/>
+  <rect x="1" y="1" width="1198" height="398" fill="none" stroke="#334155" stroke-width="1.5" rx="16"/>
+
+  <!-- Decorative grid lines -->
+  <line x1="0" y1="100" x2="1200" y2="100" stroke="url(#gridLine)" stroke-width="1"/>
+  <line x1="0" y1="200" x2="1200" y2="200" stroke="url(#gridLine)" stroke-width="1"/>
+  <line x1="0" y1="300" x2="1200" y2="300" stroke="url(#gridLine)" stroke-width="1"/>
+
+  <!-- Decorative accent bar left -->
+  <rect x="30" y="40" width="6" height="320" rx="3" fill="url(#accent1)" filter="url(#shadow)"/>
+  <rect x="42" y="80" width="3" height="240" rx="1.5" fill="url(#accent2)" opacity="0.5"/>
+
+  <!-- Decorative circles top-right -->
+  <circle cx="1100" cy="60" r="40" fill="#6d28d9" opacity="0.12"/>
+  <circle cx="1140" cy="100" r="25" fill="#0ea5e9" opacity="0.1"/>
+  <circle cx="1080" cy="120" r="15" fill="#f59e0b" opacity="0.08"/>
+
+  <!-- Decorative circles bottom-right -->
+  <circle cx="1050" cy="340" r="60" fill="#8b5cf6" opacity="0.08"/>
+  <circle cx="1120" cy="310" r="30" fill="#34d399" opacity="0.06"/>
+
+  <!-- Decorative line ornament -->
+  <path d="M 60 160 Q 200 140 400 155" stroke="#8b5cf6" stroke-width="1" fill="none" opacity="0.2"/>
+  <path d="M 800 245 Q 1000 260 1140 240" stroke="#38bdf8" stroke-width="1" fill="none" opacity="0.2"/>
+
+  <!-- Icon cluster left -->
+  <rect x="80" y="60" width="280" height="68" rx="12" fill="#1e1b4b" stroke="#8b5cf6" stroke-width="1" opacity="0.8" filter="url(#shadow)"/>
+  <text x="100" y="88" font-size="22">🧠</text>
+  <text x="140" y="88" fill="#a78bfa" font-size="14" font-weight="600">Multi-Agent RAG</text>
+  <text x="140" y="110" fill="#94a3b8" font-size="11">LangGraph orchestration</text>
+
+  <!-- Icon cluster center -->
+  <rect x="460" y="60" width="280" height="68" rx="12" fill="#0c1929" stroke="#0ea5e9" stroke-width="1" opacity="0.8" filter="url(#shadow)"/>
+  <text x="480" y="88" font-size="22">📄</text>
+  <text x="520" y="88" fill="#38bdf8" font-size="14" font-weight="600">Academic Paper QA</text>
+  <text x="520" y="110" fill="#94a3b8" font-size="11">PDF → Structure → Retrieval</text>
+
+  <!-- Icon cluster right -->
+  <rect x="840" y="60" width="280" height="68" rx="12" fill="#1c1917" stroke="#f59e0b" stroke-width="1" opacity="0.8" filter="url(#shadow)"/>
+  <text x="860" y="88" font-size="22">🔗</text>
+  <text x="900" y="88" fill="#fbbf24" font-size="14" font-weight="600">Cited Answers</text>
+  <text x="900" y="110" fill="#94a3b8" font-size="11">Paper · Section · Page refs</text>
+
+  <!-- Main Title -->
+  <text x="600" y="200" text-anchor="middle" fill="url(#titleGlow)" font-size="62" font-weight="900" letter-spacing="3" filter="url(#glow)">RAGMind</text>
+
+  <!-- Subtitle -->
+  <rect x="340" y="220" width="520" height="36" rx="18" fill="#1e293b" stroke="#475569" stroke-width="1" opacity="0.9"/>
+  <text x="600" y="245" text-anchor="middle" fill="#cbd5e1" font-size="16" font-weight="600" letter-spacing="1">Multi-Agent RAG System for Academic Paper Q&amp;A</text>
+
+  <!-- Tagline -->
+  <text x="600" y="285" text-anchor="middle" fill="#94a3b8" font-size="13" letter-spacing="1">Upload PDF papers · Ask in natural language · Get grounded answers with precise citations</text>
+
+  <!-- Tech badges -->
+  <rect x="160" y="310" width="120" height="30" rx="15" fill="#1e1b4b" stroke="#8b5cf6" stroke-width="1"/>
+  <text x="220" y="330" text-anchor="middle" fill="#a78bfa" font-size="12" font-weight="600">LangGraph</text>
+
+  <rect x="300" y="310" width="120" height="30" rx="15" fill="#0c1929" stroke="#06b6d4" stroke-width="1"/>
+  <text x="360" y="330" text-anchor="middle" fill="#22d3ee" font-size="12" font-weight="600">Milvus 2.x</text>
+
+  <rect x="440" y="310" width="120" height="30" rx="15" fill="#0c1929" stroke="#0ea5e9" stroke-width="1"/>
+  <text x="500" y="330" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="600">FastAPI</text>
+
+  <rect x="580" y="310" width="120" height="30" rx="15" fill="#1e293b" stroke="#ef4444" stroke-width="1"/>
+  <text x="640" y="330" text-anchor="middle" fill="#f87171" font-size="12" font-weight="600">BGE Reranker</text>
+
+  <rect x="720" y="310" width="120" height="30" rx="15" fill="#064e3b" stroke="#10b981" stroke-width="1"/>
+  <text x="780" y="330" text-anchor="middle" fill="#34d399" font-size="12" font-weight="600">Docling</text>
+
+  <rect x="860" y="310" width="120" height="30" rx="15" fill="#1e293b" stroke="#f472b6" stroke-width="1"/>
+  <text x="920" y="330" text-anchor="middle" fill="#f472b6" font-size="12" font-weight="600">React 18</text>
+
+  <!-- Bottom decorative line -->
+  <line x1="200" y1="365" x2="1000" y2="365" stroke="#334155" stroke-width="1"/>
+  <circle cx="600" cy="365" r="4" fill="#8b5cf6"/>
+  <circle cx="560" cy="365" r="2" fill="#0ea5e9"/>
+  <circle cx="640" cy="365" r="2" fill="#f59e0b"/>
+
+  <!-- Version badge -->
+  <rect x="525" y="372" width="150" height="20" rx="10" fill="#1e293b" stroke="#475569" stroke-width="0.5"/>
+  <text x="600" y="386" text-anchor="middle" fill="#64748b" font-size="9">v1.0.0 · MIT License</text>
+</svg>
